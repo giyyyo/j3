@@ -5,7 +5,7 @@ public class ParserFactory {
     public AddressFileParser createParser(Path file){
         String fileName = file.getFileName().toString().toLowerCase(Locale.ROOT);
         if(fileName.endsWith(".csv")){
-            return new ScvAddressParser();
+            return new CsvAddressParser();
         }
         if(fileName.endsWith(".xml")){
             return new XmlAddressParser();
