@@ -1,6 +1,6 @@
 import java.util.Collections;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class CityStatistics {
     private final Map<Integer, Integer> floorCounts = new LinkedHashMap<>();
@@ -12,7 +12,7 @@ public class CityStatistics {
     }
 
     public void addBuilding(int floor){
-        if(floorCounts.cotainsKey(floor)) {
+        if(floorCounts.containsKey(floor)) {
             floorCounts.put(floor, floorCounts.get(floor) + 1);
         }
     }
