@@ -1,5 +1,3 @@
-import org.xml.sax.helpers.ParserFactory;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;

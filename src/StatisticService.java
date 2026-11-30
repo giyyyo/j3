@@ -17,7 +17,7 @@ public class StatisticService {
         Map<String, CityStatistics> cities = new LinkedHashMap<>();
         List<String> notes = new ArrayList<>();
         for(Address address : addresses) {
-            CityStatistics city = cities.computeIfAbsent(address.city(), ignored -> new CityStistics());
+            CityStatistics city = cities.computeIfAbsent(address.city(), ignored -> new CityStatistics());
             city.addBuilding(address.floor());
             if(address.floor() > 5){
                 notes.add("Этажей больше 5: " + address.getFullAddress()
