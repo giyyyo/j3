@@ -1,12 +1,18 @@
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 public class StatisticService {
     public ProcessingStatistics calculate(List<Address> addresses, long processingTime){
-        Map<Address, Long> occurrences = addresses.stream().collect(Collectors
-                .groupingBy(address -> address, LinkedHashMap::new, Collectors.counting()));
+        Map<Address, Long> occurrences = new LinkedHashMap<>();
+        for (Address address : addresses) {
+            Long count = occurrences.get(address);
+            if (count != null) {
+                occurrences.put(address, count + 1);
+            } else {
+                occurrences.put(address, 1L);
+            }
+        }
         Map<Address, Long> duplicates = new LinkedHashMap<>();
         occurrences.forEach((address, count) -> {
             if(count > 1)
