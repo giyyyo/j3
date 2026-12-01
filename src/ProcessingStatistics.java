@@ -5,5 +5,4 @@ public record ProcessingStatistics(
         int totalRecords,
         Map<Address, Long> duplicates,
         Map<String, CityStatistics> cities,
-        long processingTime,
-        List<String> notes) {}
+        long processingTime) {}

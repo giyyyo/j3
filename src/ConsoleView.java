@@ -34,10 +34,6 @@ public class ConsoleView {
                         entry.getValue().getFloorCounts().get(floor));
             }
         }
-        if (!statistics.notes().isEmpty()){
-            System.out.println("\n Примечания");
-            statistics.notes().forEach( note -> System.out.println("- " + note));
-        }
         System.out.println("\nВремя обработки: " + statistics.processingTime() + " мс\n\n");
     }
 }

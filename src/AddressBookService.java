@@ -40,8 +40,7 @@ public class AddressBookService {
                 result.totalRecords(),
                 result.duplicates(),
                 result.cities(),
-                recTime,
-                result.notes()
+                recTime
         );
     }
 }
