@@ -10,7 +10,7 @@ public class Application {
     }
 
     public void run() {
-        view.showWelcome();
+        System.out.println("Программа для работы с CSV/XML файлами");
         while(true){
             String input = view.askForPath();
             if (input.equals("0")){
@@ -19,7 +19,6 @@ public class Application {
             }
             if(input.isBlank()){
                 System.out.println("Ошибка: Путь не должен быть пустым.");
-//                view.showError("Путь не должен быть пустым.");
                 continue;
             }
 

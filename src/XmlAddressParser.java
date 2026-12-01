@@ -22,7 +22,7 @@ public class XmlAddressParser implements AddressFileParser {
             try {
                 while(reader.hasNext()){
                     if (reader.next() == XMLStreamConstants.START_ELEMENT
-                    && reader.getLocalName().equals("itam")) {
+                    && reader.getLocalName().equals("item")) {
                         try{
                             addresses.add(new Address(
                                     getAttribute(reader, "city"),

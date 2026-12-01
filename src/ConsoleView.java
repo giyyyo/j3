@@ -5,18 +5,9 @@ public class ConsoleView {
     private final Scanner scanner = new Scanner(System.in);
 
     public String askForPath() {
-        System.out.println("\n Введите полный путь к CSV/XML-файлу или 'exit' для выхода: ");
+        System.out.println("\n Введите полный путь к CSV/XML-файлу или 0 для выхода: ");
         return scanner.nextLine().trim();
     }
-
-    public void showWelcome() {
-        System.out.println("Программа для работы с CSV/XML файлами");
-        System.out.println("Для завершения работы введите 0.");
-    }
-
-//    public void showError(String message) {
-//        System.out.println("Ошибка: " + message);
-//    }
 
     public void showStatistics(ProcessingStatistics statistics){
         System.out.println("\n --- Результат обработки ---");
