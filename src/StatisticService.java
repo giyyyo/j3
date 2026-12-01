@@ -14,14 +14,19 @@ public class StatisticService {
             }
         }
         Map<Address, Long> duplicates = new LinkedHashMap<>();
-        occurrences.forEach((address, count) -> {
-            if(count > 1)
-                duplicates.put(address, count);
-        });
+        for (Map.Entry<Address, Long> entry : occurrences.entrySet()) {
+            if (entry.getValue() > 1) {
+                duplicates.put(entry.getKey(), entry.getValue());
+            }
+        }
 
         Map<String, CityStatistics> cities = new LinkedHashMap<>();
         for(Address address : addresses) {
-            CityStatistics city = cities.computeIfAbsent(address.city(), ignored -> new CityStatistics());
+            CityStatistics city = cities.get(address.city());
+            if (city == null) {
+                city = new CityStatistics();
+                cities.put(address.city(), city);
+            }
             city.addBuilding(address.floor());
         }
         return new ProcessingStatistics(addresses.size(), duplicates, cities, processingTime);

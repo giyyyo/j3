@@ -18,7 +18,7 @@ public class XmlAddressParser implements AddressFileParser {
         setProperlyIfSupported(factory, "javax.xml.stream.isSupportingExternalEntities", false);
 
         try (InputStream input = Files.newInputStream(file)){
-            XMLStreamReader reader = factory.createXMLStreamReader(input, "UTF-8");
+            XMLStreamReader reader = factory.createXMLStreamReader(input);
             try {
                 while(reader.hasNext()){
                     if (reader.next() == XMLStreamConstants.START_ELEMENT

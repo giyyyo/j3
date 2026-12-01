@@ -1,5 +1,4 @@
 import java.io.BufferedReader;
-import java.io.IOError;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -19,7 +18,7 @@ public class CsvAddressParser implements AddressFileParser {
             }
             header = removeBom(header);
             List<String> columns = splitCsvLine(header);
-            if(columns.size() < 4
+            if(columns.size() != 4
                 || !columns.get(0).trim().equalsIgnoreCase("city")
                     || !columns.get(1).trim().equalsIgnoreCase("street")
                     || !columns.get(2).trim().equalsIgnoreCase("house")
